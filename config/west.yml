@@ -13,7 +13,7 @@ manifest:
     - name: kot149
       url-base: https://github.com/kot149
     - name: 246ra
-      url-base: https://github.com/oleksandrmaslov     
+      url-base: https://github.com
   projects:
     - name: zmk
       remote: zmkfirmware
