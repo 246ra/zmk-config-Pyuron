@@ -14,6 +14,8 @@ manifest:
       url-base: https://github.com/kot149
     - name: 246ra
       url-base: https://github.com/246ra
+    - name: peterjc
+      url-base: https://github.com/peterjc
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -34,5 +36,8 @@ manifest:
     - name: zmk-pointing-acceleration
       remote: 246ra
       revision: main
+    - name: zmk-naginata
+      remote: peterjc
+      revision: nclude-zmk-keys
   self:
     path: config
