@@ -92,8 +92,8 @@
 
     // --- Scrolling Settings ---
     scroll-decay-factor-int = <95>;    // Scroll decay rate
-    scroll-report-interval-ms = <20>;  // Scroll report interval (ms)
-    scroll-threshold-start = <2>;      // Start threshold (pix/report)
+    scroll-report-interval-ms = <65>;  // Scroll report interval (ms)
+    scroll-threshold-start = <1>;      // Start threshold (pix/report)
     scroll-threshold-stop = <0>;       // Stop threshold (pix/report)
 
     // Optional: stop/suppress scroll inertia while Ctrl is pressed.
