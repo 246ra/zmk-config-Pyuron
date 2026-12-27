@@ -91,8 +91,8 @@
     move-threshold-stop = <1>;          // Stop threshold (pix/report)
 
     // --- Scrolling Settings ---
-    scroll-decay-factor-int = <85>;    // Scroll decay rate
-    scroll-report-interval-ms = <60>;  // Scroll report interval (ms)
+    scroll-decay-factor-int = <92>;    // Scroll decay rate
+    scroll-report-interval-ms = <45>;  // Scroll report interval (ms)
     scroll-threshold-start = <1>;      // Start threshold (pix/report)
     scroll-threshold-stop = <0>;       // Stop threshold (pix/report)
 
@@ -105,7 +105,7 @@
     input-processors = <
         &zip_xy_to_scroll_mapper
         &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-        &zip_scroll_scaler 1 20
+        &zip_scroll_scaler 1 5
         //&zip_scroll_snap
         &zip_inertia
     >;
@@ -114,7 +114,7 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 20
+            &zip_scroll_scaler 1 5
             //&zip_scroll_snap
             &zip_inertia
         >;
@@ -124,7 +124,7 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 2
+            &zip_scroll_scaler 2 1
             //&zip_scroll_snap
             &zip_inertia
         >;
@@ -134,7 +134,7 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 2
+            &zip_scroll_scaler 2 1
             //&zip_scroll_snap
             &zip_inertia
         >;
@@ -176,7 +176,7 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 1 2
+            &zip_scroll_scaler 2 1
             //&zip_scroll_snap
             &zip_inertia
         >;
@@ -186,7 +186,7 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 1 20
+            &zip_scroll_scaler 1 5
             //&zip_scroll_snap
             &zip_inertia
         >;
