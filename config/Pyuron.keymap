@@ -9,6 +9,7 @@
 #include <behaviors/naginata.dtsi>
 #include <input/processors/zmk-input-processor-keybind.dtsi>
 #include <behaviors/rgbled_widget.dtsi>
+#include <behaviors/input_gestures_accel.dtsi>
 
 // 薙刀式のOS設定  (WIN 0, MAC 1, LINUX 2, IOS 3)
 #define HOST_OS 0
