@@ -10,6 +10,7 @@
 #include <input/processors/zmk-input-processor-keybind.dtsi>
 #include <behaviors/rgbled_widget.dtsi>
 #include <behaviors/input_gestures_accel.dtsi>
+#include <zmk-input-inertia/input/processor/input_inertia.dtsi>
 
 // 薙刀式のOS設定  (WIN 0, MAC 1, LINUX 2, IOS 3)
 #define HOST_OS 0
@@ -52,30 +53,6 @@
         wait-ms = <0>;
         tap-ms = <10>;
     };
-
-    // 慣性スクロール
-    scroll_inertia_v: scroll_inertia_v {
-        compatible = "zmk,input-processor-scroll-inertia";
-        #input-processor-cells = <0>;
-        axis      = <1>;   /* 縦スクロール */
-        layer     = <13>;  /* 対象レイヤー */
-        scale = <1>;
-        scale-div = <30>;
-
-        /* 50Hz + scale(1/30) 向け調整 */
-        tick = <20>;
-        release = <60>;
-        stop = <6>;           /* 12 → 6 に下げて余韻を残す */
-        decay-fast = <975>;
-        decay-slow = <975>;
-        decay-tail = <975>;    /* 955 → 975 に戻して減速を緩やかに */
-        friction = <70>;       /* 100 → 70 に下げて急ブレーキを防ぐ */
-        min-events = <5>;
-        /* オプション: Shiftを押している間だけ出力軸を反転 */
-        swap-mod  = <(MOD_LSFT|MOD_RSFT)>;
-        /* オプション: 右GUIを押している間だけ両軸フリー （2Dスクロール） */
-        unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
-    };
 };
 
 // スクロールスナップ設定
@@ -101,11 +78,12 @@
     acceleration-exponent = <2>; // Smooth quadratic curve
     track-remainders;         // Track fractional movements
 };
-/*
+
+// 慣性スクロール
 &zip_inertia {
     // Initiation delay (Wait time after input stops before starting inertia)
     // Recommended: AT LEAST 2x your sensor's polling interval (e.g., 30ms for 15ms sensor).
-    trigger-ms = <25>;
+    trigger-ms = <30>;
 
     // --- Mouse Movement Settings ---
     move-decay-factor-int = <90>;       // Velocity retained per update (0-99%)
@@ -114,7 +92,7 @@
     move-threshold-stop = <1>;          // Stop threshold (pix/report)
 
     // --- Scrolling Settings ---
-    scroll-decay-factor-int = <92>;    // Scroll decay rate
+    scroll-decay-factor-int = <90>;    // Scroll decay rate
     scroll-report-interval-ms = <45>;  // Scroll report interval (ms)
     scroll-threshold-start = <1>;      // Start threshold (pix/report)
     scroll-threshold-stop = <0>;       // Stop threshold (pix/report)
@@ -122,25 +100,22 @@
     // Optional: stop/suppress scroll inertia while Ctrl is pressed.
     cancel-scroll-inertia-on-ctrl;
 };
-*/
 
 // トラックボール設定
 &trackball_listener_L{
     input-processors = <
         &zip_xy_to_scroll_mapper
         &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-        &zip_scroll_scaler 1 30
-        //&zip_scroll_snap
-        &scroll_inertia_v
+        &zip_scroll_scaler 1 5
+        &zip_inertia
     >;
     scroller_L {
         layers = <SCL>;
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 30
-            //&zip_scroll_snap
-            &scroll_inertia_v
+            &zip_scroll_scaler 1 5
+            &zip_inertia
         >;
     };
     hiscroller_L {
@@ -148,9 +123,8 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 30
-            //&zip_scroll_snap
-            &scroll_inertia_v
+            &zip_scroll_scaler 1 2
+            &zip_inertia
         >;
     };
     hiscroller_L2 {
@@ -158,9 +132,8 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 30
-            //&zip_scroll_snap
-            &scroll_inertia_v
+            &zip_scroll_scaler 1 2
+            &zip_inertia
         >;
     };
     mouse_L {
@@ -172,6 +145,7 @@
        >;
     };
 };
+
 &trackball_listener_R{
     input-processors = <
         &zip_temp_layer AMO 10000
@@ -189,10 +163,10 @@
     snipe {
         layers = <MOV>;
         input-processors = <
+            &zip_temp_layer AMO 10000
             &pointer_accel
             &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT)
             &zip_xy_scaler 1 15
-            &zip_temp_layer AMO 10000
         >;
     };
     hiscroller_R {
@@ -200,9 +174,8 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 1 30
-            //&zip_scroll_snap
-            &scroll_inertia_v
+            &zip_scroll_scaler 1 2
+            &zip_inertia
         >;
     }; 
     scroller {
@@ -210,9 +183,8 @@
         input-processors = <
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 1 30
-            //&zip_scroll_snap
-            &scroll_inertia_v
+            &zip_scroll_scaler 1 5
+            &zip_inertia
         >;
     };
     mouse_R {
