@@ -16,6 +16,8 @@ manifest:
       url-base: https://github.com/246ra
     - name: peterjc
       url-base: https://github.com/peterjc
+    - name: amgskobo
+      url-base: https://github.com/amgskobo
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -39,5 +41,8 @@ manifest:
     - name: zmk-naginata
       remote: peterjc
       revision: include-zmk-keys
+    - name: zmk-input-inertia
+      remote: amgskobo
+      revision: main
   self:
     path: config
