@@ -72,7 +72,7 @@
 &pointer_accel {
     input-type = <INPUT_EV_REL>;
     min-factor = <800>;        // Slight slowdown for precision
-    max-factor = <5000>;       // Good acceleration for large movements
+    max-factor = <6000>;       // Good acceleration for large movements
     speed-threshold = <500>;  // Balanced acceleration point
     speed-max = <6000>;
     acceleration-exponent = <2>; // Smooth quadratic curve
