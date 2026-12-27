@@ -38,6 +38,6 @@ manifest:
       revision: main
     - name: zmk-naginata
       remote: peterjc
-      revision: nclude-zmk-keys
+      revision: include-zmk-keys
   self:
     path: config
