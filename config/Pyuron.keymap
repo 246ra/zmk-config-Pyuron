@@ -91,7 +91,7 @@
     move-threshold-stop = <1>;          // Stop threshold (pix/report)
 
     // --- Scrolling Settings ---
-    scroll-decay-factor-int = <95>;    // Scroll decay rate
+    scroll-decay-factor-int = <20>;    // Scroll decay rate
     scroll-report-interval-ms = <40>;  // Scroll report interval (ms)
     scroll-threshold-start = <2>;      // Start threshold (pix/report)
     scroll-threshold-stop = <0>;       // Stop threshold (pix/report)
