@@ -186,11 +186,11 @@
     scroller {
         layers = <SCL>;
         input-processors = <
-            &zip_xy_scaler 1 30
+            //&zip_xy_scaler 1 30
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            //&zip_scroll_scaler 1 2
             &zip_inertia
+            &zip_scroll_scaler 1 30
         >;
     };
     mouse_R {
