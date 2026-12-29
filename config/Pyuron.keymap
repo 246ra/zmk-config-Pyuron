@@ -54,7 +54,7 @@
         tap-ms = <10>;
     };
     scroll_accel: scroll_accel {
-        compatible = "zmk,input-processor-accel";
+        compatible = "zmk,input-processor-acceleration";
         #input-processor-cells = <0>;
         input-type = <INPUT_EV_REL>;
     };
