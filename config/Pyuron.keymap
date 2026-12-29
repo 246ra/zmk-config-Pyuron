@@ -65,6 +65,17 @@
     idle-reset-timeout-ms = <200>;
 };
 
+// カーソル加速度
+&pointer_accel {
+    input-type = <INPUT_EV_REL>;
+    min-factor = <700>;        // Slight slowdown for precision
+    max-factor = <6000>;       // Good acceleration for large movements
+    speed-threshold = <500>;  // Balanced acceleration point
+    speed-max = <6000>;
+    acceleration-exponent = <2>; // Smooth quadratic curve
+    track-remainders;         // Track fractional movements
+};
+
 // トラックボール設定
 &trackball_listener_L{
     input-processors = <
