@@ -3,6 +3,7 @@
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include "Pyuron.dtsi"
+#include <dt-bindings/zmk/modifiers.h>
 
 &default_transform {
     col-offset = <6>;
