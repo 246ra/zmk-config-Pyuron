@@ -42,9 +42,34 @@
 
 // キー入力中のオートマウスレイヤー誤爆防止
 &zip_temp_layer {
-    require-prior-idle-ms = <200>;
+    require-prior-idle-ms = <300>;
 };
 
+/ {
+    // 慣性スクロール
+    scroll_inertia_v: scroll_inertia_v {
+        compatible = "zmk,input-processor-scroll-inertia";
+        #input-processor-cells = <0>;
+        axis      = <1>;   /* 縦スクロール */
+        layer     = <13>;  /* 対象レイヤー */
+        scale = <1>;
+        scale-div = <30>;
+
+        /* 50Hz + scale(1/30) 向け調整 */
+        tick = <20>;
+        release = <60>;
+        stop = <6>;           /* 12 → 6 に下げて余韻を残す */
+        decay-fast = <975>;
+        decay-slow = <975>;
+        decay-tail = <975>;    /* 955 → 975 に戻して減速を緩やかに */
+        friction = <70>;       /* 100 → 70 に下げて急ブレーキを防ぐ */
+        min-events = <5>;
+        /* オプション: Shiftを押している間だけ出力軸を反転 */
+        swap-mod  = <(MOD_LSFT|MOD_RSFT)>;
+        /* オプション: 右GUIを押している間だけ両軸フリー （2Dスクロール） */
+        unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
+    };
+};
 &trackball_listener_R {
     status = "okay";
     device = <&trackball_R>;
