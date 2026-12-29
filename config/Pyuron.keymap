@@ -104,39 +104,39 @@
 // トラックボール設定
 &trackball_listener_L{
     input-processors = <
-        &zip_xy_scaler 1 30
+        &zip_temp_cpi 608
         &zip_xy_to_scroll_mapper
         &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-        &zip_scroll_scaler 1 2
+        &zip_scroll_scaler 1 8
         &zip_inertia
     >;
     scroller_L {
         layers = <SCL>;
         input-processors = <
-            &zip_xy_scaler 1 30
+            &zip_temp_cpi 608
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 1 2
+            &zip_scroll_scaler 1 8
             &zip_inertia
         >;
     };
     hiscroller_L {
         layers = <MAC>;
         input-processors = <
-            &zip_xy_scaler 1 30
+            &zip_temp_cpi 608
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 2 1
+            &zip_scroll_scaler 1 1
             &zip_inertia
         >;
     };
     hiscroller_L2 {
         layers = <RAI>;
         input-processors = <
-            &zip_xy_scaler 1 30
+            &zip_temp_cpi 608
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
-            &zip_scroll_scaler 2 1
+            &zip_scroll_scaler 1 1
             &zip_inertia
         >;
     };
@@ -176,21 +176,21 @@
     hiscroller_R {
         layers = <MAC>;
         input-processors = <
-            &zip_xy_scaler 1 30
+            &zip_temp_cpi 608
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 2 1
+            &zip_scroll_scaler 1 1
             &zip_inertia
         >;
     }; 
     scroller {
         layers = <SCL>;
         input-processors = <
-            //&zip_xy_scaler 1 30
+            &zip_temp_cpi 608
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
+            &zip_scroll_scaler 1 8
             &zip_inertia
-            &zip_scroll_scaler 1 30
         >;
     };
     mouse_R {
