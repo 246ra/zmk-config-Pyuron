@@ -86,7 +86,6 @@
 
 // スクロール速度
 &scroll_accel {
-    input-type = <INPUT_EV_REL>;
     min-factor = <100>;        // Slight slowdown for precision
     max-factor = <1000>;       // Good acceleration for large movements
     speed-threshold = <5000>;  // Balanced acceleration point
