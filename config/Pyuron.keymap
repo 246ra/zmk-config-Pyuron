@@ -84,13 +84,11 @@
     // Initiation delay (Wait time after input stops before starting inertia)
     // Recommended: AT LEAST 2x your sensor's polling interval (e.g., 30ms for 15ms sensor).
     trigger-ms = <45>;
-
     // --- Mouse Movement Settings ---
-    move-decay-factor-int = <90>;       // Velocity retained per update (0-99%)
-    move-report-interval-ms = <35>;     // Report interval (ms)
-    move-threshold-start = <15>;        // Start threshold (pix/report)
-    move-threshold-stop = <1>;          // Stop threshold (pix/report)
-
+    //move-decay-factor-int = <90>;       // Velocity retained per update (0-99%)
+    //move-report-interval-ms = <35>;     // Report interval (ms)
+    //move-threshold-start = <15>;        // Start threshold (pix/report)
+    //move-threshold-stop = <1>;          // Stop threshold (pix/report)
     // --- Scrolling Settings ---
     scroll-decay-factor-int = <90>;    // Scroll decay rate
     scroll-report-interval-ms = <40>;  // Scroll report interval (ms)
