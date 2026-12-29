@@ -10,7 +10,7 @@
 };
 
 // 慣性スクロール
-&scroll_inertia_v {
+&zip_scroll_inertia {
     compatible = "zmk,input-processor-scroll-inertia";
     #input-processor-cells = <0>;
     axis      = <1>;   /* 縦スクロール */
