@@ -53,6 +53,11 @@
         wait-ms = <0>;
         tap-ms = <10>;
     };
+    scroll_accel: scroll_accel {
+        compatible = "zmk,input-processor-accel";
+        #input-processor-cells = <0>;
+        input-type = <INPUT_EV_REL>;
+    };
 };
 
 // スクロールスナップ設定
@@ -76,6 +81,17 @@
     speed-threshold = <500>;  // Balanced acceleration point
     speed-max = <6000>;
     acceleration-exponent = <2>; // Smooth quadratic curve
+    track-remainders;         // Track fractional movements
+};
+
+// スクロール速度
+&scroll_accel {
+    input-type = <INPUT_EV_REL>;
+    min-factor = <100>;        // Slight slowdown for precision
+    max-factor = <1000>;       // Good acceleration for large movements
+    speed-threshold = <5000>;  // Balanced acceleration point
+    speed-max = <10000>;
+    acceleration-exponent = <5>; // Smooth quadratic curve
     track-remainders;         // Track fractional movements
 };
 
@@ -184,11 +200,10 @@
     scroller {
         layers = <SCL>;
         input-processors = <
+            &scroll_accel
             &zip_xy_to_scroll_mapper
             &zip_scroll_transform INPUT_TRANSFORM_XY_SWAP
-            &zip_scroll_scaler 1 8
             &zip_inertia
-            &zip_scroll_snap
         >;
     };
     mouse_R {
