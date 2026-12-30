@@ -44,8 +44,8 @@
         #input-processor-cells = <0>;
         axis      = <1>;   /* 縦スクロール */
         layer     = <13>;  /* 対象レイヤー */
-        scale = <4>;
-        scale-div = <675>;
+        scale = <1>;
+        scale-div = <30>;
 
         /* 66.7Hz (15ms) 向け周期設定 */
         tick = <15>;
