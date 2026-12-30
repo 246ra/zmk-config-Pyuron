@@ -38,7 +38,7 @@
 };
 
 /* 親機側（Central）の .overlay の冒頭に追記 */
-#define HAS_SCROLL_INERTIA
+#define HAS_SCROLL_INERTIA 1
 /{
     // 慣性スクロール
     scroll_inertia_v: scroll_inertia_v {
