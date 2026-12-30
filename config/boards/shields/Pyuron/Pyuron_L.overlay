@@ -34,19 +34,6 @@
     };
 };
 
-/ {
-    scroll_inertia_v: scroll_inertia_v {
-        compatible = "zmk,input-processor-scroll-inertia";
-        #input-processor-cells = <0>;
-        status = "disabled";  /* ← これを追加する */
-    };
-    scroll_inertia_free: scroll_inertia_free {
-        compatible = "zmk,input-processor-scroll-inertia";
-        #input-processor-cells = <0>;
-        status = "disabled";  /* ← これを追加する */
-    };
-};
-
 // キー入力中のオートマウスレイヤー誤爆防止
 &zip_temp_layer {
     require-prior-idle-ms = <300>;
