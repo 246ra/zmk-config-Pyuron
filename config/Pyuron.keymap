@@ -8,7 +8,6 @@
 #include <input/processors/zmk-input-processor-keybind.dtsi>
 #include <behaviors/rgbled_widget.dtsi>
 #include <behaviors/input_gestures_accel.dtsi>
-#include <dt-bindings/zmk/modifiers.h>
 
 // 薙刀式のOS設定  (WIN 0, MAC 1, LINUX 2, IOS 3)
 #define HOST_OS 0
@@ -50,29 +49,6 @@
         tick = <40>;
         wait-ms = <0>;
         tap-ms = <10>;
-    };
-    // 慣性スクロール
-    scroll_inertia_v: scroll_inertia_v {
-        compatible = "zmk,input-processor-scroll-inertia";
-        #input-processor-cells = <0>;
-        axis      = <1>;   /* 縦スクロール */
-        layer     = <13>;  /* 対象レイヤー */
-        scale = <1>;
-        scale-div = <30>;
-
-        /* 50Hz + scale(1/30) 向け調整 */
-        tick = <20>;
-        release = <60>;
-        stop = <6>;           /* 12 → 6 に下げて余韻を残す */
-        decay-fast = <975>;
-        decay-slow = <975>;
-        decay-tail = <975>;    /* 955 → 975 に戻して減速を緩やかに */
-        friction = <70>;       /* 100 → 70 に下げて急ブレーキを防ぐ */
-        min-events = <5>;
-        /* オプション: Shiftを押している間だけ出力軸を反転 */
-        swap-mod  = <(MOD_LSFT|MOD_RSFT)>;
-        /* オプション: 右GUIを押している間だけ両軸フリー （2Dスクロール） */
-        unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
     };
 };
 
