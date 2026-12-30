@@ -76,6 +76,8 @@
     track-remainders;         // Track fractional movements
 };
 
+/* 親機側（scroll_inertia_v が存在するビルド）の時だけコンパイルされる */
+#if DT_NODE_EXISTS(DT_NODELABEL(scroll_inertia_v))
 // トラックボール設定
 &trackball_listener_L{
     input-processors = <
@@ -167,6 +169,7 @@
        >;
     };
 };
+#endif
 
 / {
     combos {
