@@ -161,7 +161,7 @@
             &zip_xy_transform INPUT_TRANSFORM_XY_SWAP
             &zip_xy_to_scroll_mapper
             &scroll_inertia_v
-            &zip_scroll_scaler 4 675
+            &zip_scroll_scaler 1 30
         >;
     };
     mouse_R {
