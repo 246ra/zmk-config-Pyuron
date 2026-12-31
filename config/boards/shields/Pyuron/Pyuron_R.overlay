@@ -45,7 +45,7 @@
         compatible = "zmk,input-processor-scroll-inertia";
         #input-processor-cells = <0>;
         axis      = <1>;   /* 縦スクロール */
-        layer     = <13>;  /* 対象レイヤー */
+        layer     = <0 13>;  /* 対象レイヤー */
         scale = <1>;
         scale-div = <30>;
 
@@ -67,7 +67,7 @@
         //unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
     };
 
-    // 慣性スクロール
+    // 慣性スクロール(フリー)
     scroll_inertia_free: scroll_inertia_free {
         compatible = "zmk,input-processor-scroll-inertia";
         #input-processor-cells = <0>;
