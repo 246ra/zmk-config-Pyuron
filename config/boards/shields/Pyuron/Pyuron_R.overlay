@@ -41,11 +41,65 @@
 #define HAS_SCROLL_INERTIA 1
 /{
     // 慣性スクロール
-    scroll_inertia_v: scroll_inertia_v {
+    scroll_inertia_v0: scroll_inertia_v0 {
         compatible = "zmk,input-processor-scroll-inertia";
         #input-processor-cells = <0>;
         axis      = <1>;   /* 縦スクロール */
-        layer     = <0 13>;  /* 対象レイヤー */
+        layer     = <0>;  /* 対象レイヤー */
+        scale = <1>;
+        scale-div = <30>;
+
+        /* 66.7Hz (15ms) 向け周期設定 */
+        tick = <15>;
+
+        /* 発動・停止しきい値（1000 CPI 標準基準） */
+        start = <20>;           /* 瞬間速度のしきい値（1000 CPI標準） */
+        move = <30>;            /* 累積移動量のしきい値（1000 CPI標準） */
+        stop = <6>;            /* 1000 CPIでの微振動による長引きを防止 */
+
+        /* 減衰・摩擦パラメータ（15ms周期用に時間換算済み） */
+        decay-fast = <982>;     /* 980〜985の間で調整 */
+        decay-slow = <985>;
+        decay-tail = <985>;
+        friction = <60>;        /* 1000 CPI向けにブレーキ感を少し強めに設定 */        /* オプション: Shiftを押している間だけ出力軸を反転 */
+        swap-mod  = <(MOD_LSFT|MOD_RSFT)>;
+        /* オプション: 右GUIを押している間だけ両軸フリー （2Dスクロール） */
+        //unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
+    };
+
+    // 慣性スクロール
+    scroll_inertia_v11: scroll_inertia_v11 {
+        compatible = "zmk,input-processor-scroll-inertia";
+        #input-processor-cells = <0>;
+        axis      = <1>;   /* 縦スクロール */
+        layer     = <11>;  /* 対象レイヤー */
+        scale = <1>;
+        scale-div = <30>;
+
+        /* 66.7Hz (15ms) 向け周期設定 */
+        tick = <15>;
+
+        /* 発動・停止しきい値（1000 CPI 標準基準） */
+        start = <20>;           /* 瞬間速度のしきい値（1000 CPI標準） */
+        move = <30>;            /* 累積移動量のしきい値（1000 CPI標準） */
+        stop = <6>;            /* 1000 CPIでの微振動による長引きを防止 */
+
+        /* 減衰・摩擦パラメータ（15ms周期用に時間換算済み） */
+        decay-fast = <982>;     /* 980〜985の間で調整 */
+        decay-slow = <985>;
+        decay-tail = <985>;
+        friction = <60>;        /* 1000 CPI向けにブレーキ感を少し強めに設定 */        /* オプション: Shiftを押している間だけ出力軸を反転 */
+        swap-mod  = <(MOD_LSFT|MOD_RSFT)>;
+        /* オプション: 右GUIを押している間だけ両軸フリー （2Dスクロール） */
+        //unlock-mod = <(MOD_LGUI|MOD_RGUI)>;
+    };
+
+    // 慣性スクロール
+    scroll_inertia_v13: scroll_inertia_v13 {
+        compatible = "zmk,input-processor-scroll-inertia";
+        #input-processor-cells = <0>;
+        axis      = <1>;   /* 縦スクロール */
+        layer     = <13>;  /* 対象レイヤー */
         scale = <1>;
         scale-div = <30>;
 
